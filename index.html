@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Juego Seguridad Vial</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-blue-100 flex items-center justify-center min-h-screen">
+
+<div class="bg-white shadow-xl rounded-2xl p-6 w-full max-w-xl text-center">
+
+<h1 class="text-2xl font-bold mb-4">🚦 Juego de Seguridad Vial</h1>
+
+<div id="startScreen">
+<input id="nombre" type="text" placeholder="Escribe tu nombre"
+class="border p-2 rounded w-full mb-4">
+<button onclick="iniciar()"
+class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+Empezar
+</button>
+</div>
+
+<div id="gameScreen" class="hidden">
+<h2 id="saludo" class="text-lg font-semibold mb-2"></h2>
+
+<img id="imagen" class="rounded-xl mb-4 w-full h-56 object-contain">
+
+<p id="pregunta" class="mb-4 text-lg"></p>
+
+<div class="space-y-2">
+<button onclick="responder(0)" id="op1"
+class="w-full bg-green-400 p-2 rounded hover:bg-green-500"></button>
+
+<button onclick="responder(1)" id="op2"
+class="w-full bg-red-400 p-2 rounded hover:bg-red-500"></button>
+</div>
+
+<p id="mensaje" class="mt-4 font-bold"></p>
+</div>
+
+<div id="endScreen" class="hidden">
+<h2 class="text-2xl font-bold text-green-600">🎉 ¡Lo has conseguido!</h2>
+</div>
+
+</div>
+
+<audio id="correctSound">
+<source src="https://www.soundjay.com/buttons/sounds/button-3.mp3">
+</audio>
+
+<script>
+const preguntas = [
+{ img:"foto1.png", q:"¿Cómo debes ir en el coche?", opciones:["Con cinturón","Sin cinturón"], correcta:0 },
+{ img:"foto2.jpeg", q:"Al cruzar la calle...", opciones:["Voy de la mano de mis padres","Voy solo"], correcta:0 },
+{ img:"foto3.png", q:"Semáforo rojo para coches...", opciones:["Los coches paran","Los coches siguen"], correcta:0 },
+{ img:"foto4.jpeg", q:"Semáforo verde para coches...", opciones:["Los coches pasan","Los coches paran"], correcta:0 },
+{ img:"foto5.jpeg", q:"Semáforo rojo peatones...", opciones:["No cruzo","Cruzo"], correcta:0 },
+{ img:"foto6.jpeg", q:"Semáforo verde peatones...", opciones:["Cruzo","No cruzo"], correcta:0 },
+{ img:"foto7.png", q:"¿Cuándo cruzamos?", opciones:["Cuando peatón está verde","Cuando coches pasan"], correcta:0 },
+{ img:"foto8.jpeg", q:"Si me pierdo...", opciones:["Busco a un policía","Me voy solo"], correcta:0 }
+];
+
+let cola=[...preguntas];
+let actual;
+
+function iniciar(){
+const nombre=document.getElementById("nombre").value;
+if(!nombre)return alert("Escribe tu nombre");
+
+document.getElementById("startScreen").classList.add("hidden");
+document.getElementById("gameScreen").classList.remove("hidden");
+document.getElementById("saludo").innerText="Hola "+nombre;
+
+siguiente();
+}
+
+function siguiente(){
+if(cola.length===0){
+document.getElementById("gameScreen").classList.add("hidden");
+document.getElementById("endScreen").classList.remove("hidden");
+return;
+}
+
+actual=cola.shift();
+
+document.getElementById("imagen").src=actual.img;
+document.getElementById("pregunta").innerText=actual.q;
+document.getElementById("op1").innerText=actual.opciones[0];
+document.getElementById("op2").innerText=actual.opciones[1];
+document.getElementById("mensaje").innerText="";
+}
+
+function responder(op){
+if(op===actual.correcta){
+document.getElementById("mensaje").innerHTML="✅ ¡Correcto!";
+document.getElementById("correctSound").play();
+}else{
+document.getElementById("mensaje").innerHTML="❌ Inténtalo más tarde";
+cola.push(actual);
+}
+setTimeout(siguiente,1200);
+}
+</script>
+
+</body>
+</html>
